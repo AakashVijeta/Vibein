@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:forum.videolan.org)",
+      "Bash(wc -l /c/Users/Aakash/Desktop/Vibein/python/*.py)",
+      "Bash(timeout 5 python python/main.py --ui-mode)",
+      "Bash(node -e \"const e = require\\(''electron''\\); console.log\\(typeof e, Object.keys\\(e\\).slice\\(0,5\\)\\)\")",
+      "Bash(node -e \"const e = require\\(''electron''\\); console.log\\(e.substring ? e.substring\\(0,100\\) : ''not string''\\)\")",
+      "Bash(./node_modules/.bin/electron --version)",
+      "Bash(./node_modules/.bin/electron.cmd --version)",
+      "Bash(bash *)",
+      "Bash(npm install *)",
+      "Bash(npx tsc *)",
+      "Bash(python -m pytest tests/python/test_vibe_engine.py -v)",
+      "Bash(python *)",
+      "Bash(git add *)",
+      "Bash(git commit -m ' *)"
+    ]
+  }
+}

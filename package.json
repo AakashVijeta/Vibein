@@ -1,0 +1,34 @@
+{
+  "name": "vibin",
+  "version": "1.0.0",
+  "description": "Vibein — the gaming music companion",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "concurrently -k \"npm run dev:app\" \"npm run dev:electron\"",
+    "dev:app": "cd app && npm run dev",
+    "dev:electron": "wait-on http://localhost:5173 && cross-env VIBIN_DEV=1 electron .",
+    "build:app": "cd app && npm run build",
+    "build:python": "python build_python.py",
+    "build:electron": "electron-builder --win",
+    "build": "npm run build:app && npm run build:python && npm run build:electron",
+    "test:e2e": "playwright test"
+  },
+  "build": {
+    "appId": "com.vibin.app",
+    "productName": "Vibein",
+    "directories": { "output": "dist/app" },
+    "files": ["electron/**/*", "app/dist/**/*", "package.json"],
+    "extraResources": [{"from": "dist/python/vibin-backend","to": "python/vibn-backend","filter": ["**/*"]}],
+    "win": {"target": [{"target": "nsis","arch": ["x64"]}],"icon": "assets/icon.ico","signAndEditExecutable": false},
+    "nsis": {"oneClick": false,"allowToChangeInstallationDirectory": true,"installerIcon": "assets/icon.ico","uninstallerIcon": "assets/icon.ico","deleteAppDataOnUninstall": false}
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "cross-env": "^7.0.3",
+    "electron": "^34.5.8",
+    "electron-builder": "^26.8.1",
+    "wait-on": "^7.2.0",
+    "@playwright/test": "^1.44.1"
+  }
+}
